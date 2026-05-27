@@ -24,8 +24,8 @@ class TestMainFlow:
     @allure.title("Закрытие окна деталей")
     def test_closing_modal(self, constructor_page):
         constructor_page.click_to_ingredient()
-        constructor_page.close_ingredient_modal()
-
+        constructor_page.close_order_modal()
+        
         assert constructor_page.is_ingredient_modal_closed()
 
     @allure.title("Увеличение каунтера ингредиента")

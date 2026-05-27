@@ -30,9 +30,14 @@ class BasePage:
         element = self.driver.find_element(*locator)
         self.driver.execute_script("arguments[0].scrollIntoView();", element)
 
-    def js_click_to_element(self, locator):
-        element = self.driver.find_element(*locator)
-        self.driver.execute_script("arguments[0].click();", element)
+    def action_click_to_element(self, locator):
+        element = self.find_element_with_wait(locator)
+
+        ActionChains(self.driver)\
+            .move_to_element(element)\
+            .pause(0.2)\
+            .click()\
+            .perform()
 
     def add_text_to_element(self, locator, text):
         self.find_element_with_wait(locator).send_keys(text)

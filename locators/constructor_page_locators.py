@@ -2,7 +2,7 @@ from selenium.webdriver.common.by import By
 
 class ConstructorPageLocators:
     ASSEMBLE_BURGER_TITLE = (By.XPATH, "//h1[@class='text text_type_main-large mb-5 mt-10' and text()='Соберите бургер']")
-    CRATER_BUN = (By.XPATH, "//img[@alt='Краторная булка N-200i']/preceding-sibling::div")
+    CRATER_BUN = (By.XPATH, "//img[@alt='Краторная булка N-200i']")
     CRATER_BUN_COUNTER = (By.XPATH, "//img[@alt='Краторная булка N-200i']/preceding-sibling::div/p")
     CLOSE_BUTTON = (By.XPATH, "//section[@class='Modal_modal_opened__3ISw4 Modal_modal__P3_V5']//button[@class='Modal_modal__close_modified__3V5XS Modal_modal__close__TnseK']")
     CONSTRUCTOR_POS_TOP = (By.XPATH, "//div[@class='constructor-element constructor-element_pos_top']")

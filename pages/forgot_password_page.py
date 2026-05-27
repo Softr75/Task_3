@@ -20,7 +20,11 @@ class ForgotPasswordPage(BasePage):
     @allure.step("Жмем кнопку 'показать/скрыть' пароль")
     def click_toggle_button(self):
         self.click_to_element(ForgotPasswordPageLocators.PASSWORD_TOGGLE_BUTTON)
-    
+
     @allure.step("Проверяем переход в восстановление пароля")
+    def is_recover_password_title_visible(self):
+        return self.is_element_visible(ForgotPasswordPageLocators.PASSWORD_RECOVER_TITLE)
+    
+    @allure.step("Проверяем переход в сброс пароля")
     def is_reset_password_page_opened(self):
         return self.is_element_visible(ForgotPasswordPageLocators.RECOVERY_LABEL)

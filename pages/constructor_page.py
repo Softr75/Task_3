@@ -43,7 +43,10 @@ class ConstructorPage(BasePage):
     
     @allure.step("Закрытие окна ингредиента")
     def close_order_modal(self):
-        self.click_to_element(ConstructorPageLocators.CLOSE_BUTTON)
+        if self.driver.capabilities['browserName'] == 'firefox':
+            self.action_click_to_element(ConstructorPageLocators.CLOSE_BUTTON)
+        else:
+            self.click_to_element(ConstructorPageLocators.CLOSE_BUTTON)
 
     @allure.step("Получаем номер заказа")
     def get_order_number(self):

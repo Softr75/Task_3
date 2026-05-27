@@ -29,5 +29,5 @@ class TestProfile:
         header_page.click_account()
         profile_page.logout()
 
-        login_page.click_account()
-        assert "login" in driver.current_ur
+        header_page.click_account()
+        assert "login" in driver.current_url
