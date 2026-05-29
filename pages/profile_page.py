@@ -3,7 +3,14 @@ from pages.base_page import BasePage
 from locators.profile_page_locators import ProfilePageLocators
 
 class ProfilePage(BasePage):
-    @allure.step("Кликаем по истории заказов")
+    @allure.step("Идем в Личный кабинет")
+    def click_personal_account(self):
+        if self.driver.capabilities['browserName'] == 'firefox':
+            self.action_click_to_element(ProfilePageLocators.ACCOUNT)
+        else:
+            self.click_to_element(ProfilePageLocators.ACCOUNT) 
+
+    @allure.step("Кликаем по Истории заказов")
     def click_order_history(self):
         self.click_to_element(ProfilePageLocators.ORDER_HISTORY_BUTTON)
 

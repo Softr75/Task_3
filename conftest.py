@@ -1,5 +1,6 @@
 import pytest
 from selenium import webdriver
+from data.urls import BASE_URL
 from pages.login_page import LoginPage
 from pages.forgot_password_page import ForgotPasswordPage
 from pages.header_page import HeaderPage
@@ -14,7 +15,7 @@ def driver(request):
     else:
         driver = webdriver.Firefox()
 
-    driver.get("https://qa-stellarburgers.education-services.ru")
+    driver.get(BASE_URL)
     yield driver
 
     driver.quit()

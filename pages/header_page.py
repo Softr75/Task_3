@@ -6,7 +6,7 @@ class HeaderPage(BasePage):
     @allure.step("Идем в Личный кабинет")
     def click_account(self):
         if self.driver.capabilities['browserName'] == 'firefox':
-            self.action_click_to_element(HeaderLocators.ACCOUNT)
+            self.js_click_to_element(HeaderLocators.ACCOUNT)
         else:
             self.click_to_element(HeaderLocators.ACCOUNT)
 

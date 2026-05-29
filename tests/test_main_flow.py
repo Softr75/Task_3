@@ -10,7 +10,7 @@ class TestMainFlow:
         assert constructor_page.is_constructor_title_shown()
 
     @allure.title("Открытие ленты заказов")
-    def test_order_feed_transition(driver, header_page, feed_page):
+    def test_order_feed_transition(self, header_page, feed_page):
         header_page.click_order_feed()
 
         assert feed_page.is_feed_page_opened()

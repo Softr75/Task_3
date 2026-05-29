@@ -1,13 +1,12 @@
 import allure
 from data.data import email
 from pages.base_page import BasePage
-from locators.login_page_locators import LoginPageLocators
 from locators.forgot_password_page_locators import ForgotPasswordPageLocators
 
 class ForgotPasswordPage(BasePage):
     @allure.step("Жмем кнопку 'Восстановить пароль'")
     def click_forgot_password_button(self):
-        self.click_to_element(LoginPageLocators.RECOVER_PASSWORD_BUTTON)
+        self.click_to_element(ForgotPasswordPageLocators.RECOVER_PASSWORD_BUTTON)
 
     @allure.step("Вводим почту")  
     def enter_email(self):

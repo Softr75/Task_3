@@ -10,8 +10,8 @@ class BasePage:
         self.timeout = 5
         self.wait = WebDriverWait(self.driver, self.timeout)
 
-    def go_to_url(self, url):
-        self.driver.get(url)
+    def get_current_url(self):
+        return self.driver.current_url
 
     def find_element_with_wait(self, locator):
         self.wait.until(
@@ -30,6 +30,10 @@ class BasePage:
         element = self.driver.find_element(*locator)
         self.driver.execute_script("arguments[0].scrollIntoView();", element)
 
+    def js_click_to_element(self, locator):
+        element = self.find_element_with_wait(locator)
+        self.driver.execute_script("arguments[0].click();", element)
+    
     def action_click_to_element(self, locator):
         element = self.find_element_with_wait(locator)
 
